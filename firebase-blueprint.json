@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil utilisateur authentifié via compte Google / Gmail sur MeKET Congo.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Identifiant Firebase Auth unique de l'utilisateur."
+        },
+        "nom": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Nom complet affiché sur MeKET Congo."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180,
+          "description": "Adresse e-mail Google vérifiée."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["client", "fournisseur", "livreur"],
+          "description": "Rôle applicatif choisi à l'inscription."
+        },
+        "telephone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Numéro de téléphone de contact."
+        },
+        "adresse": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Adresse à Lubumbashi."
+        },
+        "boutique": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Nom de la boutique pour les fournisseurs."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Description commerciale du fournisseur."
+        },
+        "zone": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Zone de livraison couverte par le livreur."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "URL de la photo de profil Google."
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google"],
+          "description": "Fournisseur d'authentification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date serveur de création du profil."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date serveur de dernière mise à jour."
+        }
+      },
+      "required": [
+        "uid",
+        "nom",
+        "email",
+        "role",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Documents de profil utilisateur protégés par propriété stricte (uid == request.auth.uid)."
+    }
+  }
+}

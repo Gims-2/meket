@@ -1,10 +1,12 @@
 import { initLayout } from '../components/navbar.js';
 import { renderStatePanel, showFormFeedback, showToast } from '../components/uiStates.js';
 import { ROLES } from '../config/env.js';
+import { authService } from '../services/authService.js';
 import { orderService } from '../services/orderService.js';
 import { productService } from '../services/productService.js';
 import { escapeHtml, formatCurrency, formatDate } from '../utils/formatters.js';
 import { getStoredUser, isAuthenticated, notifyCatalogUpdated } from '../utils/storage.js';
+import { validatePhone, validateRequired } from '../utils/validators.js';
 
 initLayout('fournisseur');
 
@@ -15,6 +17,7 @@ const tabButtons = [
   { btn: document.getElementById('tab-overview'), panel: document.getElementById('panel-overview') },
   { btn: document.getElementById('tab-products'), panel: document.getElementById('panel-products') },
   { btn: document.getElementById('tab-orders'), panel: document.getElementById('panel-orders') },
+  { btn: document.getElementById('tab-identity'), panel: document.getElementById('panel-identity') },
 ];
 
 const kpiProductsEl = document.getElementById('kpi-products');
@@ -348,11 +351,125 @@ editForm?.addEventListener('submit', async (event) => {
   }
 });
 
+const identityForm = document.getElementById('supplier-identity-form');
+const identityFeedback = document.getElementById('identity-feedback');
+const identitySubmit = document.getElementById('identity-submit');
+const idBoutiqueInput = document.getElementById('id-boutique');
+const idDescriptionInput = document.getElementById('id-description');
+const idNomInput = document.getElementById('id-nom');
+const idTelephoneInput = document.getElementById('id-telephone');
+const idAdresseInput = document.getElementById('id-adresse');
+const previewBoutique = document.getElementById('identity-preview-boutique');
+const previewDescription = document.getElementById('identity-preview-description');
+const previewNom = document.getElementById('identity-preview-nom');
+const previewAdresse = document.getElementById('identity-preview-adresse');
+const previewTelephone = document.getElementById('identity-preview-telephone');
+const publicProfileLink = document.getElementById('identity-public-link');
+
+function fillIdentitySection(user) {
+  if (!user) return;
+  const supplierId = user.id_fournisseur ?? user.id ?? '';
+  if (idBoutiqueInput) idBoutiqueInput.value = user.boutique || '';
+  if (idDescriptionInput) idDescriptionInput.value = user.description || '';
+  if (idNomInput) idNomInput.value = user.nom || '';
+  if (idTelephoneInput) idTelephoneInput.value = user.telephone || '';
+  if (idAdresseInput) idAdresseInput.value = user.adresse || '';
+
+  if (previewBoutique) previewBoutique.textContent = user.boutique || 'Ma boutique';
+  if (previewDescription) {
+    previewDescription.textContent =
+      user.description || 'Votre présentation commerciale apparaîtra ici pour rassurer les clients.';
+  }
+  if (previewNom) previewNom.textContent = user.nom || '—';
+  if (previewAdresse) previewAdresse.textContent = user.adresse || '—';
+  if (previewTelephone) previewTelephone.textContent = user.telephone || '—';
+  if (publicProfileLink && supplierId) {
+    publicProfileLink.href = `fournisseur-profil.html?id=${encodeURIComponent(supplierId)}`;
+  }
+}
+
+async function loadIdentity() {
+  const cached = getStoredUser();
+  if (cached) fillIdentitySection(cached);
+
+  if (!isAuthenticated()) return;
+  try {
+    const res = await authService.getProfile();
+    const user = res.data?.user || res.data?.utilisateur || res.data;
+    fillIdentitySection(user);
+  } catch {
+    // Le bandeau session/API informe déjà si le backend est hors ligne
+  }
+}
+
+identityForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  showFormFeedback(identityFeedback, '');
+
+  const boutique = idBoutiqueInput?.value.trim() || '';
+  const description = idDescriptionInput?.value.trim() || '';
+  const nom = idNomInput?.value.trim() || '';
+  const telephone = idTelephoneInput?.value.trim() || '';
+  const adresse = idAdresseInput?.value.trim() || '';
+
+  const errBoutique = validateRequired(boutique, 'Nom de la boutique');
+  const errDesc = validateRequired(description, 'Présentation');
+  const errNom = validateRequired(nom, 'Nom du responsable');
+  const errTel = validatePhone(telephone);
+  const errAddr = validateRequired(adresse, 'Adresse');
+
+  document.getElementById('id-boutique-error').textContent = errBoutique;
+  document.getElementById('id-description-error').textContent = errDesc;
+  document.getElementById('id-nom-error').textContent = errNom;
+  document.getElementById('id-telephone-error').textContent = errTel;
+  document.getElementById('id-adresse-error').textContent = errAddr;
+
+  if (errBoutique || errDesc || errNom || errTel || errAddr) return;
+
+  if (identitySubmit) {
+    identitySubmit.disabled = true;
+    identitySubmit.textContent = 'Enregistrement...';
+  }
+
+  try {
+    const res = await authService.updateProfile({
+      boutique,
+      description,
+      nom,
+      telephone,
+      adresse,
+    });
+    const updated = res.data?.user || res.data?.utilisateur || res.data || {
+      ...(getStoredUser() || {}),
+      boutique,
+      description,
+      nom,
+      telephone,
+      adresse,
+    };
+    fillIdentitySection(updated);
+    showFormFeedback(identityFeedback, 'Identité du fournisseur mise à jour.', 'success');
+    showToast('Identité enregistrée.', 'success');
+  } catch (err) {
+    showFormFeedback(
+      identityFeedback,
+      `${err.message} (Route À CONNECTER : PUT /auth/me)`,
+      'error'
+    );
+  } finally {
+    if (identitySubmit) {
+      identitySubmit.disabled = false;
+      identitySubmit.textContent = 'Enregistrer l’identité du fournisseur';
+    }
+  }
+});
+
 function loadAllSupplierData() {
   checkSessionBanner();
   loadStats();
   loadSupplierProducts();
   loadSupplierOrders();
+  loadIdentity();
 }
 
 refreshBtn?.addEventListener('click', loadAllSupplierData);

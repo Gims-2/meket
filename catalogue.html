@@ -27,13 +27,22 @@
           <div>
             <h1 class="section-title">Catalogue des produits</h1>
             <p class="section-subtitle">
-              Filtrez par nom, catégorie, fourchette de prix et disponibilité en stock.
+              Articles classés et structurés par catégorie. Filtrez par nom, rayon, prix et stock.
             </p>
           </div>
         </div>
 
         <div class="catalog-layout">
-          <aside class="surface-card filters-panel" aria-label="Filtres de recherche">
+          <aside class="surface-card filters-panel is-collapsed-mobile" id="catalog-filters-panel" aria-label="Filtres de recherche">
+            <button
+              type="button"
+              id="mobile-filters-toggle"
+              class="btn btn-secondary filters-mobile-toggle"
+              aria-expanded="false"
+              aria-controls="catalog-filter-form"
+            >
+              Afficher les filtres de recherche
+            </button>
             <h2 class="filters-title">Filtres</h2>
             <div id="filter-feedback" class="notice-banner" hidden></div>
 
@@ -101,7 +110,7 @@
               <div class="field">
                 <label for="filter-tri" class="sr-only">Trier les résultats</label>
                 <select id="filter-tri" class="select">
-                  <option value="aleatoire" selected>Ordre aléatoire (automatique)</option>
+                  <option value="structure" selected>Ordre structuré par catégorie</option>
                   <option value="recent">Plus récents</option>
                   <option value="prix_asc">Prix croissant</option>
                   <option value="prix_desc">Prix décroissant</option>

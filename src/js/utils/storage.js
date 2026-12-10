@@ -1,5 +1,6 @@
 const TOKEN_KEY = 'ml_auth_token';
 const USER_KEY = 'ml_auth_user';
+const LOCAL_PRODUCTS_KEY = 'ml_local_published_products';
 
 /**
  * Stockage côté client du jeton Bearer et du profil public non sensible.
@@ -51,6 +52,56 @@ export function isAuthenticated() {
   return Boolean(getAuthToken());
 }
 
+export function getPublishedLocalProducts() {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_PRODUCTS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function savePublishedLocalProduct(product) {
+  try {
+    const existing = getPublishedLocalProducts();
+    const updated = [product, ...existing];
+    window.localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(updated));
+    notifyCatalogUpdated();
+    return product;
+  } catch {
+    return product;
+  }
+}
+
+export function updatePublishedLocalProduct(productId, patch) {
+  try {
+    const existing = getPublishedLocalProducts();
+    const updated = existing.map((item) =>
+      String(item.id_produit ?? item.id) === String(productId)
+        ? { ...item, ...patch }
+        : item
+    );
+    window.localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(updated));
+    notifyCatalogUpdated();
+  } catch {
+    // Ignore
+  }
+}
+
+export function deletePublishedLocalProduct(productId) {
+  try {
+    const existing = getPublishedLocalProducts();
+    const updated = existing.filter(
+      (item) => String(item.id_produit ?? item.id) !== String(productId)
+    );
+    window.localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(updated));
+    notifyCatalogUpdated();
+  } catch {
+    // Ignore
+  }
+}
+
 const CATALOG_SYNC_KEY = 'ml_catalog_updated_at';
 
 export function notifyCatalogUpdated() {
@@ -69,4 +120,3 @@ export function onCatalogUpdated(callback) {
     }
   });
 }
-

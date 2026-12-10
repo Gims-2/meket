@@ -21,9 +21,21 @@ export function createProductCard(product) {
     (product.fournisseur && (product.fournisseur.boutique || product.fournisseur.nom)) ||
     product.boutique ||
     'Fournisseur local';
+  const vendorId =
+    product.id_fournisseur ??
+    product.fournisseur?.id_fournisseur ??
+    product.fournisseur?.id ??
+    '';
   const stock = Number(product.stock ?? 0);
-  const priceText = formatCurrency(product.prix, product.devise);
+  const reduction = Number(product.reduction_pourcent ?? 0);
+  const basePrice = Number(product.prix ?? 0);
+  const displayPrice =
+    reduction > 0 && reduction <= 95
+      ? Math.round(basePrice * (1 - reduction / 100))
+      : basePrice;
+  const priceText = formatCurrency(displayPrice, product.devise);
   const imageUrl = getPrimaryPhoto(product);
+  const address = product.adresse || product.fournisseur?.adresse || '';
 
   const mediaLink = document.createElement('a');
   mediaLink.href = detailUrl;
@@ -53,11 +65,26 @@ export function createProductCard(product) {
       <span class="${stock > 0 ? 'product-stock-ok' : 'product-stock-out'}">
         ${stock > 0 ? `En stock (${stock})` : 'Rupture de stock'}
       </span>
+      ${
+        reduction > 0 && reduction <= 95
+          ? `<span aria-hidden="true">·</span><span class="product-discount-tag">-${escapeHtml(
+              reduction
+            )}%</span>`
+          : ''
+      }
     </div>
     <h3 class="product-title">
       <a href="${escapeHtml(detailUrl)}">${escapeHtml(name)}</a>
     </h3>
-    <p class="product-vendor">${escapeHtml(vendor)}</p>
+    <p class="product-vendor">
+      ${
+        vendorId
+          ? `<a href="fournisseur-profil.html?id=${encodeURIComponent(
+              vendorId
+            )}" class="product-vendor-link">${escapeHtml(vendor)}</a>`
+          : escapeHtml(vendor)
+      }${address ? ` · <span class="field-hint">${escapeHtml(address)}</span>` : ''}
+    </p>
     <div class="product-footer">
       <span class="product-price">${escapeHtml(priceText)}</span>
       <a href="${escapeHtml(detailUrl)}" class="btn btn-secondary">Détails</a>

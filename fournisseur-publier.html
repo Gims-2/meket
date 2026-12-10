@@ -6,7 +6,7 @@
     <title>Publier un article — MeKET Congo</title>
     <meta
       name="description"
-      content="Publiez un nouvel article avec photos et stock directement dans le catalogue MeKET Congo."
+      content="Publiez un nouvel article avec catégorie, prix unitaire, réduction, prix max, commentaire, adresse et détails importants."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,8 +27,8 @@
           <div class="auth-header">
             <h1 id="publish-title">Publier un article</h1>
             <p>
-              Tout article soumis est publié automatiquement dans le catalogue public (sous
-              contrôle de l’administration).
+              Renseignez la catégorie, le prix unitaire, le prix max, une réduction éventuelle, un
+              petit commentaire, l’adresse et les informations importantes avant publication.
             </p>
           </div>
 
@@ -37,13 +37,13 @@
 
           <form id="publish-form" class="form-stack" novalidate>
             <div class="field">
-              <label for="pub-nom" class="field-label">Nom de l’article</label>
+              <label for="pub-nom" class="field-label">Nom de l’article *</label>
               <input
                 id="pub-nom"
                 name="nom"
                 type="text"
                 class="input"
-                placeholder="Ex. Casque audio Bluetooth"
+                placeholder="Ex. Smartphone Samsung Galaxy A17"
                 required
               />
               <span id="pub-nom-error" class="field-error"></span>
@@ -51,7 +51,7 @@
 
             <div class="form-row-2">
               <div class="field">
-                <label for="pub-categorie" class="field-label">Catégorie</label>
+                <label for="pub-categorie" class="field-label">Catégorie *</label>
                 <select id="pub-categorie" name="categorie_id" class="select" required>
                   <option value="">Sélectionner une catégorie</option>
                 </select>
@@ -59,7 +59,7 @@
               </div>
 
               <div class="field">
-                <label for="pub-stock" class="field-label">Quantité en stock</label>
+                <label for="pub-stock" class="field-label">Quantité en stock *</label>
                 <input
                   id="pub-stock"
                   name="stock"
@@ -76,21 +76,60 @@
 
             <div class="form-row-2">
               <div class="field">
-                <label for="pub-prix" class="field-label">Prix unitaire</label>
+                <label for="pub-prix" class="field-label">Prix unitaire *</label>
                 <input
                   id="pub-prix"
                   name="prix"
                   type="number"
-                  min="0"
+                  min="1"
                   step="any"
                   class="input"
+                  placeholder="Ex. 45000"
                   required
                 />
                 <span id="pub-prix-error" class="field-error"></span>
               </div>
 
               <div class="field">
-                <label for="pub-devise" class="field-label">Devise</label>
+                <label for="pub-prix-max" class="field-label">Prix max *</label>
+                <input
+                  id="pub-prix-max"
+                  name="prix_max"
+                  type="number"
+                  min="1"
+                  step="any"
+                  class="input"
+                  placeholder="Ex. 55000"
+                  required
+                />
+                <span class="field-hint">Plafond ou prix standard avant négociation.</span>
+                <span id="pub-prix-max-error" class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="pub-reduction" class="field-label">
+                  Réduction (%) — si possible
+                </label>
+                <input
+                  id="pub-reduction"
+                  name="reduction_pourcent"
+                  type="number"
+                  min="0"
+                  max="95"
+                  step="1"
+                  class="input"
+                  placeholder="Ex. 10 (laisser vide si aucune)"
+                />
+                <span id="pub-reduction-preview" class="field-hint">
+                  Optionnel : indiquez un pourcentage de remise pour attirer les clients.
+                </span>
+                <span id="pub-reduction-error" class="field-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="pub-devise" class="field-label">Devise *</label>
                 <select id="pub-devise" name="devise" class="select">
                   <option value="CDF">CDF (Franc congolais)</option>
                   <option value="USD">USD (Dollar américain)</option>
@@ -99,15 +138,50 @@
             </div>
 
             <div class="field">
-              <label for="pub-description" class="field-label">Description</label>
+              <label for="pub-adresse" class="field-label">
+                Adresse du point de vente / retrait *
+              </label>
+              <input
+                id="pub-adresse"
+                name="adresse"
+                type="text"
+                class="input"
+                placeholder="Ex. Avenue Kasavubu n°42, Commune Lubumbashi"
+                required
+              />
+              <span class="field-hint">
+                Indiquez précisément le quartier, l’avenue ou le marché où l’article est disponible.
+              </span>
+              <span id="pub-adresse-error" class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="pub-description" class="field-label">Petit commentaire *</label>
               <textarea
                 id="pub-description"
                 name="description"
                 class="textarea"
-                placeholder="Caractéristiques, état, garantie ou détails utiles pour les clients..."
+                placeholder="Décrivez brièvement votre article (modèle, format, couleur, qualité...)..."
                 required
               ></textarea>
               <span id="pub-description-error" class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="pub-important" class="field-label">
+                Ce qui est important à savoir *
+              </label>
+              <textarea
+                id="pub-important"
+                name="important_note"
+                class="textarea"
+                placeholder="Ex. Produit neuf scellé, garantie 3 mois, livraison possible à Lubumbashi, paiement à la livraison accepté..."
+                required
+              ></textarea>
+              <span class="field-hint">
+                Mettez en avant les conditions essentielles : état, garantie, livraison ou délai.
+              </span>
+              <span id="pub-important-error" class="field-error"></span>
             </div>
 
             <div class="field">

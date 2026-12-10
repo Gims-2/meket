@@ -19,11 +19,44 @@ const emailError = document.getElementById('login-email-error');
 const passwordError = document.getElementById('login-password-error');
 const feedbackEl = document.getElementById('login-feedback');
 const submitBtn = document.getElementById('login-submit');
+const googleBtn = document.getElementById('google-login-btn');
 const forgotLink = document.getElementById('forgot-password-link');
 
 if (forgotLink) {
   forgotLink.hidden = !APP_CONFIG.features.passwordRecoveryEnabled;
 }
+
+function getGoogleAuthErrorMessage(err) {
+  const code = err?.code || '';
+  if (code === 'auth/popup-closed-by-user') {
+    return 'La fenêtre de connexion Google a été fermée avant la fin.';
+  }
+  if (code === 'auth/popup-blocked') {
+    return 'Le navigateur a bloqué la fenêtre Google. Autorisez les pop-ups pour ce site puis réessayez.';
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Connexion réseau indisponible. Vérifiez votre accès Internet.';
+  }
+  return err?.message || 'Impossible de se connecter avec Gmail.';
+}
+
+googleBtn?.addEventListener('click', async () => {
+  showFormFeedback(feedbackEl, '');
+  googleBtn.disabled = true;
+  const labelSpan = googleBtn.querySelector('span');
+  const originalLabel = labelSpan ? labelSpan.textContent : '';
+  if (labelSpan) labelSpan.textContent = 'Connexion avec Gmail...';
+
+  try {
+    await authService.loginWithGoogle();
+    window.location.href = 'profil.html';
+  } catch (err) {
+    showFormFeedback(feedbackEl, getGoogleAuthErrorMessage(err), 'error');
+  } finally {
+    googleBtn.disabled = false;
+    if (labelSpan && originalLabel) labelSpan.textContent = originalLabel;
+  }
+});
 
 const params = new URLSearchParams(window.location.search);
 if (params.get('expired') === '1') {

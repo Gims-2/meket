@@ -5,8 +5,8 @@ import {
   renderStatePanel,
   showFormFeedback,
 } from '../components/uiStates.js';
-import { productService } from '../services/productService.js';
-import { shuffleArray } from '../utils/formatters.js';
+import { CATALOG_CATEGORIES } from '../data/catalogItems.js';
+import { productService, sortCatalogProducts } from '../services/productService.js';
 import { onCatalogUpdated } from '../utils/storage.js';
 import { validatePriceRange } from '../utils/validators.js';
 
@@ -31,9 +31,9 @@ const state = {
   prix_min: '',
   prix_max: '',
   en_stock: false,
-  tri: 'aleatoire',
+  tri: 'structure',
   page: 1,
-  limit: 24,
+  limit: 50,
 };
 
 function readFiltersFromUrl() {
@@ -43,7 +43,7 @@ function readFiltersFromUrl() {
   state.prix_min = params.get('prix_min') || '';
   state.prix_max = params.get('prix_max') || '';
   state.en_stock = params.get('en_stock') === '1';
-  state.tri = params.get('tri') || 'aleatoire';
+  state.tri = params.get('tri') || 'structure';
   state.page = Math.max(1, Number(params.get('page') || 1));
 
   if (searchInput) searchInput.value = state.q;
@@ -60,7 +60,7 @@ function syncUrlWithFilters() {
   if (state.prix_min !== '') params.set('prix_min', state.prix_min);
   if (state.prix_max !== '') params.set('prix_max', state.prix_max);
   if (state.en_stock) params.set('en_stock', '1');
-  if (state.tri && state.tri !== 'aleatoire') params.set('tri', state.tri);
+  if (state.tri && state.tri !== 'structure') params.set('tri', state.tri);
   if (state.page > 1) params.set('page', String(state.page));
 
   const nextUrl = params.toString()
@@ -90,6 +90,84 @@ async function loadCategories() {
   }
 }
 
+function renderStructuredCatalog(items) {
+  if (!resultsContainer) return;
+
+  const categoryOrderMap = new Map(
+    CATALOG_CATEGORIES.map((c) => [String(c.id_categorie), c.ordre])
+  );
+
+  const groupsMap = new Map();
+  items.forEach((item) => {
+    const catKey = String(item.categorie_id ?? item.categorie?.id_categorie ?? 'autres');
+    const catName =
+      item.categorie_nom || item.categorie?.nom || 'Autres articles';
+    if (!groupsMap.has(catKey)) {
+      groupsMap.set(catKey, {
+        key: catKey,
+        name: catName,
+        ordre:
+          item.categorie?.ordre ??
+          categoryOrderMap.get(catKey) ??
+          99,
+        items: [],
+      });
+    }
+    groupsMap.get(catKey).items.push(item);
+  });
+
+  const groups = Array.from(groupsMap.values()).sort((a, b) => {
+    if (a.ordre !== b.ordre) return a.ordre - b.ordre;
+    return a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' });
+  });
+
+  resultsContainer.innerHTML = '';
+
+  if (groups.length > 1) {
+    const indexNav = document.createElement('nav');
+    indexNav.className = 'catalog-category-nav';
+    indexNav.setAttribute('aria-label', 'Accès rapide aux catégories');
+    groups.forEach((group) => {
+      const link = document.createElement('a');
+      link.href = `#cat-${group.key}`;
+      link.className = 'catalog-category-jump';
+      link.textContent = `${group.name} (${group.items.length})`;
+      indexNav.appendChild(link);
+    });
+    resultsContainer.appendChild(indexNav);
+  }
+
+  groups.forEach((group, idx) => {
+    const section = document.createElement('section');
+    section.id = `cat-${group.key}`;
+    section.className = 'catalog-category-section';
+    section.setAttribute('aria-labelledby', `cat-heading-${group.key}`);
+
+    const header = document.createElement('div');
+    header.className = 'catalog-category-header';
+
+    const title = document.createElement('h2');
+    title.id = `cat-heading-${group.key}`;
+    title.className = 'catalog-category-title';
+    title.textContent = `${String(idx + 1).padStart(2, '0')} · ${group.name}`;
+
+    const count = document.createElement('span');
+    count.className = 'catalog-category-count tabular-nums';
+    count.textContent = `${group.items.length} article${group.items.length > 1 ? 's' : ''}`;
+
+    header.append(title, count);
+
+    const grid = document.createElement('div');
+    grid.className = 'products-grid';
+    sortCatalogProducts(group.items, 'nom_asc').forEach((item) => {
+      grid.appendChild(createProductCard(item));
+    });
+
+    section.append(header, grid);
+    resultsContainer.appendChild(section);
+  });
+}
+
 async function loadProducts() {
   if (!resultsContainer) return;
   const priceError = validatePriceRange(state.prix_min, state.prix_max);
@@ -111,7 +189,7 @@ async function loadProducts() {
     const totalPages = Number(data.total_pages ?? Math.max(1, Math.ceil(total / state.limit)));
 
     if (resultsCountEl) {
-      resultsCountEl.textContent = `${total} produit${total > 1 ? 's' : ''} trouvé${total > 1 ? 's' : ''}`;
+      resultsCountEl.textContent = `${total} produit${total > 1 ? 's' : ''} classé${total > 1 ? 's' : ''}`;
     }
 
     if (items.length === 0) {
@@ -125,13 +203,16 @@ async function loadProducts() {
       return;
     }
 
-    const displayedItems = state.tri === 'aleatoire' ? shuffleArray(items) : items;
-
-    const grid = document.createElement('div');
-    grid.className = 'products-grid';
-    displayedItems.forEach((item) => grid.appendChild(createProductCard(item)));
-    resultsContainer.innerHTML = '';
-    resultsContainer.appendChild(grid);
+    if (state.tri === 'structure') {
+      renderStructuredCatalog(items);
+    } else {
+      const sortedItems = sortCatalogProducts(items, state.tri);
+      const grid = document.createElement('div');
+      grid.className = 'products-grid';
+      sortedItems.forEach((item) => grid.appendChild(createProductCard(item)));
+      resultsContainer.innerHTML = '';
+      resultsContainer.appendChild(grid);
+    }
 
     renderPagination(totalPages);
   } catch (err) {
@@ -188,7 +269,7 @@ function applyFiltersFromForm(resetPage = true) {
   state.prix_min = minPriceInput ? minPriceInput.value.trim() : '';
   state.prix_max = maxPriceInput ? maxPriceInput.value.trim() : '';
   state.en_stock = Boolean(inStockCheckbox && inStockCheckbox.checked);
-  state.tri = sortSelect ? sortSelect.value : 'aleatoire';
+  state.tri = sortSelect ? sortSelect.value : 'structure';
   if (resetPage) state.page = 1;
   syncUrlWithFilters();
   loadProducts();
@@ -200,7 +281,7 @@ function resetFilters() {
   if (minPriceInput) minPriceInput.value = '';
   if (maxPriceInput) maxPriceInput.value = '';
   if (inStockCheckbox) inStockCheckbox.checked = false;
-  if (sortSelect) sortSelect.value = 'aleatoire';
+  if (sortSelect) sortSelect.value = 'structure';
   applyFiltersFromForm(true);
 }
 
@@ -219,6 +300,18 @@ sortSelect?.addEventListener('change', () => applyFiltersFromForm(true));
 categorySelect?.addEventListener('change', () => applyFiltersFromForm(true));
 inStockCheckbox?.addEventListener('change', () => applyFiltersFromForm(true));
 resetBtn?.addEventListener('click', resetFilters);
+
+const filtersPanel = document.getElementById('catalog-filters-panel');
+const mobileFiltersToggle = document.getElementById('mobile-filters-toggle');
+
+mobileFiltersToggle?.addEventListener('click', () => {
+  if (!filtersPanel) return;
+  const collapsed = filtersPanel.classList.toggle('is-collapsed-mobile');
+  mobileFiltersToggle.setAttribute('aria-expanded', String(!collapsed));
+  mobileFiltersToggle.textContent = collapsed
+    ? 'Afficher les filtres de recherche'
+    : 'Masquer les filtres';
+});
 
 onCatalogUpdated(loadProducts);
 

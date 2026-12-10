@@ -3,6 +3,8 @@ import { authService } from '../services/authService.js';
 import { escapeHtml } from '../utils/formatters.js';
 import { getStoredUser, isAuthenticated } from '../utils/storage.js';
 
+const BRAND_LOGO_SRC = '/assets/aistudio/3b860743-b2fb-4d66-be0c-2fd9aa364cc1_a45ce5f6.png';
+
 export function initLayout(activePage = '') {
   const headerMount = document.getElementById('site-header');
   const footerMount = document.getElementById('site-footer');
@@ -33,7 +35,17 @@ export function initLayout(activePage = '') {
     headerMount.className = 'site-header';
     headerMount.innerHTML = `
       <div class="container header-inner">
-        <a href="index.html" class="brand-wordmark">${escapeHtml(APP_CONFIG.appName)}</a>
+        <a href="index.html" class="brand-wordmark" aria-label="${escapeHtml(APP_CONFIG.appName)} — Accueil">
+          <img
+            src="${BRAND_LOGO_SRC}"
+            alt="Logo ${escapeHtml(APP_CONFIG.appName)}"
+            class="brand-logo"
+          />
+          <span class="brand-text">
+            <span class="brand-meket">MeKET</span>
+            <span class="brand-congo">Congo</span>
+          </span>
+        </a>
 
         <nav class="primary-nav" aria-label="Navigation principale">
           ${navLinks
@@ -93,11 +105,28 @@ export function initLayout(activePage = '') {
     const toggleBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-drawer');
     if (toggleBtn && drawer) {
+      const closeDrawer = () => {
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        drawer.hidden = true;
+        drawer.classList.remove('is-open');
+      };
+
       toggleBtn.addEventListener('click', () => {
         const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
         toggleBtn.setAttribute('aria-expanded', String(!isOpen));
         drawer.hidden = isOpen;
         drawer.classList.toggle('is-open', !isOpen);
+      });
+
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !drawer.hidden) {
+          closeDrawer();
+          toggleBtn.focus();
+        }
       });
     }
 
@@ -118,7 +147,14 @@ export function initLayout(activePage = '') {
     footerMount.className = 'site-footer';
     footerMount.innerHTML = `
       <div class="container footer-inner">
-        <p>&copy; ${new Date().getFullYear()} ${escapeHtml(APP_CONFIG.appName)} — Lubumbashi, RDC</p>
+        <div class="footer-brand">
+          <img
+            src="${BRAND_LOGO_SRC}"
+            alt="Logo ${escapeHtml(APP_CONFIG.appName)}"
+            class="footer-logo"
+          />
+          <p>&copy; ${new Date().getFullYear()} <strong class="brand-meket">MeKET</strong> <strong class="brand-congo">Congo</strong> — Lubumbashi, RDC</p>
+        </div>
         <div class="footer-links">
           <a href="index.html">Accueil</a>
           <a href="catalogue.html">Catalogue</a>

@@ -72,10 +72,21 @@ function renderProduct(product) {
   const category =
     (product.categorie && product.categorie.nom) || product.categorie_nom || 'Catalogue';
   const stock = Number(product.stock ?? 0);
-  const priceText = formatCurrency(product.prix, product.devise);
+  const basePrice = Number(product.prix ?? 0);
+  const reduction = Number(product.reduction_pourcent ?? 0);
+  const finalPrice =
+    reduction > 0 && reduction <= 95
+      ? Math.round(basePrice * (1 - reduction / 100))
+      : basePrice;
+  const priceText = formatCurrency(finalPrice, product.devise);
+  const unitPriceText = formatCurrency(basePrice, product.devise);
+  const maxPrice = product.prix_max ? Number(product.prix_max) : null;
+  const maxPriceText = maxPrice ? formatCurrency(maxPrice, product.devise) : '';
   const photos = normalizePhotos(product);
   const vendor = product.fournisseur || {};
   const vendorName = vendor.boutique || vendor.nom || product.boutique || 'Fournisseur local';
+  const saleAddress = product.adresse || vendor.adresse || '';
+  const importantNote = product.important_note || '';
   const publishedAt = formatDate(product.date_publication);
 
   document.title = `${name} — ${APP_CONFIG.appName}`;
@@ -99,24 +110,74 @@ function renderProduct(product) {
 
         <h1>${escapeHtml(name)}</h1>
 
-        <p class="pdp-price">${escapeHtml(priceText)}</p>
+        <div>
+          <p class="pdp-price">${escapeHtml(priceText)}</p>
+          ${
+            reduction > 0 && reduction <= 95
+              ? `<p class="field-hint">Prix unitaire initial : <s class="tabular-nums">${escapeHtml(
+                  unitPriceText
+                )}</s> · <strong class="product-discount-tag">Réduction -${escapeHtml(
+                  reduction
+                )}%</strong></p>`
+              : ''
+          }
+          ${
+            maxPriceText
+              ? `<p class="field-hint">Prix max indiqué : <strong class="tabular-nums">${escapeHtml(
+                  maxPriceText
+                )}</strong></p>`
+              : ''
+          }
+        </div>
 
         <p class="${stock > 0 ? 'product-stock-ok' : 'product-stock-out'}">
           ${stock > 0 ? `Disponible en stock (${stock} unité${stock > 1 ? 's' : ''})` : 'Rupture de stock'}
         </p>
 
-        <p class="pdp-description">${escapeHtml(product.description || 'Aucune description fournie.')}</p>
+        <p class="pdp-description">${escapeHtml(product.description || 'Aucun commentaire fourni.')}</p>
+
+        ${
+          importantNote
+            ? `<div class="pdp-important-box">
+                <p class="field-label">Ce qui est important à savoir</p>
+                <p class="pdp-description">${escapeHtml(importantNote)}</p>
+              </div>`
+            : ''
+        }
 
         <div class="pdp-supplier">
-          <strong>Fournisseur : ${escapeHtml(vendorName)}</strong>
+          <strong>
+            Fournisseur :
+            ${
+              product.id_fournisseur || vendor.id_fournisseur || vendor.id
+                ? `<a href="fournisseur-profil.html?id=${encodeURIComponent(
+                    product.id_fournisseur ?? vendor.id_fournisseur ?? vendor.id
+                  )}" class="product-vendor-link">${escapeHtml(vendorName)}</a>`
+                : escapeHtml(vendorName)
+            }
+          </strong>
           ${
-            vendor.adresse
-              ? `<span class="field-hint">Adresse : ${escapeHtml(vendor.adresse)}</span>`
+            vendor.description
+              ? `<span class="field-hint">${escapeHtml(vendor.description)}</span>`
+              : ''
+          }
+          ${
+            saleAddress
+              ? `<span class="field-hint">Adresse de l’article : <strong>${escapeHtml(
+                  saleAddress
+                )}</strong></span>`
               : ''
           }
           ${
             vendor.telephone
               ? `<span class="field-hint">Contact : ${escapeHtml(vendor.telephone)}</span>`
+              : ''
+          }
+          ${
+            product.id_fournisseur || vendor.id_fournisseur || vendor.id
+              ? `<a href="fournisseur-profil.html?id=${encodeURIComponent(
+                  product.id_fournisseur ?? vendor.id_fournisseur ?? vendor.id
+                )}" class="pillar-cta" style="margin-top: 0.35rem">Voir le profil et l’identité du fournisseur &rarr;</a>`
               : ''
           }
         </div>

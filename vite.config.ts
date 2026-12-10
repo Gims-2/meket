@@ -38,6 +38,7 @@ export default defineConfig(() => {
           motDePasseOublie: path.resolve(__dirname, 'mot-de-passe-oublie.html'),
           client: path.resolve(__dirname, 'client.html'),
           fournisseur: path.resolve(__dirname, 'fournisseur.html'),
+          fournisseurProfil: path.resolve(__dirname, 'fournisseur-profil.html'),
           fournisseurPublier: path.resolve(__dirname, 'fournisseur-publier.html'),
           livreur: path.resolve(__dirname, 'livreur.html'),
         },

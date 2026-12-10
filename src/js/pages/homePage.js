@@ -23,7 +23,7 @@ searchForm?.addEventListener('submit', (event) => {
 
 function renderProductsGrid(items) {
   if (!featuredContainer) return;
-  const randomized = shuffleArray(items).slice(0, 24);
+  const randomized = shuffleArray(items).slice(0, 42);
   const grid = document.createElement('div');
   grid.className = 'products-grid';
   randomized.forEach((item) => {
@@ -39,7 +39,7 @@ async function loadFeaturedProducts() {
 
   try {
     const response = await productService.getProducts({
-      limit: 24,
+      limit: 50,
       page: 1,
       tri: 'aleatoire',
     });

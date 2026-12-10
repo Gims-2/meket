@@ -71,6 +71,16 @@
           >
             Commandes reçues
           </button>
+          <button
+            type="button"
+            id="tab-identity"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-identity"
+          >
+            Identité &amp; boutique
+          </button>
         </div>
 
         <!-- Vue 1 : Statistiques commerciales -->
@@ -109,6 +119,92 @@
         <!-- Vue 3 : Traitement des commandes reçues -->
         <section id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
           <div id="supplier-orders-container"></div>
+        </section>
+
+        <!-- Vue 4 : Identité du fournisseur (présentation visible par les clients) -->
+        <section id="panel-identity" role="tabpanel" aria-labelledby="tab-identity" hidden>
+          <div class="profile-grid">
+            <aside class="surface-card profile-summary" aria-label="Aperçu client de la boutique">
+              <h2 id="identity-preview-boutique">Ma boutique</h2>
+              <p id="identity-preview-description" class="field-hint">
+                Votre présentation commerciale apparaîtra ici pour rassurer les clients.
+              </p>
+              <p class="field-hint">Responsable : <strong id="identity-preview-nom">—</strong></p>
+              <p class="field-hint">Adresse : <span id="identity-preview-adresse">—</span></p>
+              <p class="field-hint">Téléphone : <span id="identity-preview-telephone">—</span></p>
+              <a
+                id="identity-public-link"
+                href="fournisseur-profil.html"
+                class="btn btn-secondary btn-full"
+              >
+                Voir ma fiche publique
+              </a>
+            </aside>
+
+            <div class="surface-card profile-form-card">
+              <h2 style="margin-bottom: 0.5rem">Raconter l’identité de votre boutique</h2>
+              <p class="field-hint" style="margin-bottom: 1.25rem">
+                Ces informations sont affichées lorsqu’un client clique sur votre nom depuis le
+                catalogue ou un article.
+              </p>
+
+              <div id="identity-feedback" class="notice-banner" role="status" hidden style="margin-bottom: 1rem"></div>
+
+              <form id="supplier-identity-form" class="form-stack" novalidate>
+                <div class="field">
+                  <label for="id-boutique" class="field-label">Nom de la boutique</label>
+                  <input
+                    id="id-boutique"
+                    name="boutique"
+                    type="text"
+                    class="input"
+                    placeholder="Ex. Établissements Katanga Distribution"
+                    required
+                  />
+                  <span id="id-boutique-error" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="id-description" class="field-label">
+                    Présentation &amp; histoire du fournisseur
+                  </label>
+                  <textarea
+                    id="id-description"
+                    name="description"
+                    class="textarea"
+                    placeholder="Présentez votre activité à Lubumbashi, vos spécialités, la qualité de vos produits, vos horaires et engagements..."
+                    required
+                  ></textarea>
+                  <span id="id-description-error" class="field-error"></span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="id-nom" class="field-label">Nom du responsable</label>
+                    <input id="id-nom" name="nom" type="text" class="input" required />
+                    <span id="id-nom-error" class="field-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="id-telephone" class="field-label">Téléphone professionnel</label>
+                    <input id="id-telephone" name="telephone" type="tel" class="input" required />
+                    <span id="id-telephone-error" class="field-error"></span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="id-adresse" class="field-label">Adresse physique (Lubumbashi)</label>
+                  <input id="id-adresse" name="adresse" type="text" class="input" required />
+                  <span id="id-adresse-error" class="field-error"></span>
+                </div>
+
+                <div>
+                  <button type="submit" id="identity-submit" class="btn btn-primary">
+                    Enregistrer l’identité du fournisseur
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
         </section>
       </div>
     </main>

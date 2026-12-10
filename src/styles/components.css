@@ -124,7 +124,7 @@
 .textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(15, 92, 77, 0.14);
+  box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.16);
 }
 
 .input.is-invalid,
@@ -355,6 +355,16 @@
   color: var(--text-secondary);
 }
 
+.product-vendor-link {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.product-vendor-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .product-footer {
   margin-top: auto;
   padding-top: 0.625rem;
@@ -375,7 +385,7 @@
 
 .product-stock-ok {
   font-size: 0.8125rem;
-  color: var(--accent);
+  color: var(--success);
   font-weight: 500;
 }
 
@@ -411,18 +421,83 @@
 }
 
 .toast.is-success {
-  background: var(--accent);
+  background: var(--success);
 }
 
 @media (max-width: 960px) {
   .products-grid,
   .skeleton-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem;
   }
 }
 
 @media (max-width: 640px) {
-  .form-row-2,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    font-size: 1rem;
+  }
+
+  .products-grid,
+  .skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .product-card-body {
+    padding: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .product-meta {
+    font-size: 0.71875rem;
+    gap: 0.25rem;
+  }
+
+  .product-title {
+    font-size: 0.875rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-vendor {
+    font-size: 0.75rem;
+  }
+
+  .product-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .product-price {
+    font-size: 0.875rem;
+  }
+
+  .product-footer .btn {
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.625rem;
+    font-size: 0.8125rem;
+  }
+
+  .toast-container {
+    left: 0.9375rem;
+    right: 0.9375rem;
+    bottom: 0.9375rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 360px) {
   .products-grid,
   .skeleton-grid {
     grid-template-columns: 1fr;

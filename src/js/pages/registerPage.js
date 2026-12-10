@@ -23,6 +23,7 @@ const supplierFields = document.getElementById('supplier-extra-fields');
 const driverFields = document.getElementById('driver-extra-fields');
 const feedbackEl = document.getElementById('register-feedback');
 const submitBtn = document.getElementById('register-submit');
+const googleRegisterBtn = document.getElementById('google-register-btn');
 
 const inputs = {
   nom: document.getElementById('reg-nom'),
@@ -38,12 +39,57 @@ const inputs = {
 
 function updateRoleSpecificFields() {
   const role = roleSelect ? roleSelect.value : ROLES.CLIENT;
-  if (supplierFields) supplierFields.hidden = role !== ROLES.FOURNISSEUR;
-  if (driverFields) driverFields.hidden = role !== ROLES.LIVREUR;
+  const isSupplier = role === ROLES.FOURNISSEUR;
+  const isDriver = role === ROLES.LIVREUR;
+
+  if (supplierFields) {
+    supplierFields.hidden = !isSupplier;
+    supplierFields.style.display = isSupplier ? 'flex' : 'none';
+  }
+  if (driverFields) {
+    driverFields.hidden = !isDriver;
+    driverFields.style.display = isDriver ? 'flex' : 'none';
+  }
 }
 
 roleSelect?.addEventListener('change', updateRoleSpecificFields);
 updateRoleSpecificFields();
+
+googleRegisterBtn?.addEventListener('click', async () => {
+  showFormFeedback(feedbackEl, '');
+  const role = roleSelect ? roleSelect.value : ROLES.CLIENT;
+  const labelSpan = googleRegisterBtn.querySelector('span');
+  const originalLabel = labelSpan ? labelSpan.textContent : '';
+
+  googleRegisterBtn.disabled = true;
+  if (labelSpan) labelSpan.textContent = 'Connexion avec Gmail...';
+
+  try {
+    await authService.loginWithGoogle({
+      role,
+      extraProfile: {
+        telephone: inputs.telephone?.value.trim() || '',
+        adresse: inputs.adresse?.value.trim() || '',
+        boutique: inputs.boutique?.value.trim() || '',
+        description: inputs.description?.value.trim() || '',
+        zone: inputs.zone?.value.trim() || '',
+      },
+    });
+    window.location.href = 'profil.html';
+  } catch (err) {
+    const code = err?.code || '';
+    const message =
+      code === 'auth/popup-closed-by-user'
+        ? 'La fenêtre de connexion Google a été fermée avant la fin.'
+        : code === 'auth/popup-blocked'
+          ? 'Le navigateur a bloqué la fenêtre Google. Autorisez les pop-ups pour ce site puis réessayez.'
+          : err?.message || 'Impossible de créer le compte avec Gmail.';
+    showFormFeedback(feedbackEl, message, 'error');
+  } finally {
+    googleRegisterBtn.disabled = false;
+    if (labelSpan && originalLabel) labelSpan.textContent = originalLabel;
+  }
+});
 
 function setError(key, msg) {
   const input = inputs[key];

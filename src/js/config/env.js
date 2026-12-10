@@ -47,6 +47,7 @@ export const API_ENDPOINTS = {
     SUPPLIER_DETAIL: (id) => `/fournisseur/produits/${encodeURIComponent(id)}`, // À CONNECTER
     SUPPLIER_UPLOAD_PHOTOS: (id) => `/fournisseur/produits/${encodeURIComponent(id)}/photos`, // À CONNECTER
     SUPPLIER_STATS: '/fournisseur/stats', // À CONNECTER
+    SUPPLIER_PUBLIC: (id) => `/fournisseurs/${encodeURIComponent(id)}`, // À CONNECTER
   },
   ORDERS: {
     CART: '/panier', // À CONNECTER
