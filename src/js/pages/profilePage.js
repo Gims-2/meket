@@ -23,7 +23,10 @@ const submitBtn = document.getElementById('profile-submit');
 const logoutBtn = document.getElementById('profile-logout-btn');
 
 const supplierGroup = document.getElementById('profile-supplier-fields');
+const clientSpaceLink = document.getElementById('profile-client-space');
+const supplierSpaceLink = document.getElementById('profile-supplier-space');
 const supplierPublishLink = document.getElementById('profile-supplier-publish');
+const driverSpaceLink = document.getElementById('profile-driver-space');
 const driverGroup = document.getElementById('profile-driver-fields');
 
 const fields = {
@@ -51,9 +54,12 @@ function populateUser(user) {
   if (fields.description) fields.description.value = user.description || '';
   if (fields.zone) fields.zone.value = user.zone || '';
 
+  if (clientSpaceLink) clientSpaceLink.hidden = role !== ROLES.CLIENT;
   if (supplierGroup) supplierGroup.hidden = role !== ROLES.FOURNISSEUR;
+  if (supplierSpaceLink) supplierSpaceLink.hidden = role !== ROLES.FOURNISSEUR;
   if (supplierPublishLink) supplierPublishLink.hidden = role !== ROLES.FOURNISSEUR;
   if (driverGroup) driverGroup.hidden = role !== ROLES.LIVREUR;
+  if (driverSpaceLink) driverSpaceLink.hidden = role !== ROLES.LIVREUR;
 }
 
 async function loadProfile() {

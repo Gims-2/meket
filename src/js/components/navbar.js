@@ -1,4 +1,4 @@
-import { APP_CONFIG } from '../config/env.js';
+import { APP_CONFIG, ROLES } from '../config/env.js';
 import { authService } from '../services/authService.js';
 import { escapeHtml } from '../utils/formatters.js';
 import { getStoredUser, isAuthenticated } from '../utils/storage.js';
@@ -14,10 +14,20 @@ export function initLayout(activePage = '') {
   const navLinks = [
     { href: 'index.html', label: 'Accueil', key: 'accueil' },
     { href: 'catalogue.html', label: 'Catalogue', key: 'catalogue' },
-    { href: 'client.html', label: 'Client', key: 'client' },
-    { href: 'fournisseur.html', label: 'Fournisseur', key: 'fournisseur' },
-    { href: 'livreur.html', label: 'Livreur', key: 'livreur' },
   ];
+
+  if (loggedIn && user) {
+    if (user.role === ROLES.CLIENT) {
+      navLinks.push({ href: 'client.html', label: 'Mes commandes', key: 'client' });
+    } else if (user.role === ROLES.FOURNISSEUR) {
+      navLinks.push({ href: 'fournisseur.html', label: 'Ma boutique', key: 'fournisseur' });
+    } else if (user.role === ROLES.LIVREUR) {
+      navLinks.push({ href: 'livreur.html', label: 'Mes livraisons', key: 'livreur' });
+    }
+    navLinks.push({ href: 'profil.html', label: displayName, key: 'profil' });
+  } else {
+    navLinks.push({ href: 'connexion.html', label: 'Connexion', key: 'connexion' });
+  }
 
   if (headerMount) {
     headerMount.className = 'site-header';
@@ -39,8 +49,8 @@ export function initLayout(activePage = '') {
         <div class="header-actions">
           ${
             loggedIn
-              ? `<a href="profil.html" class="btn btn-primary header-cta-desktop">${escapeHtml(displayName)}</a>`
-              : `<a href="connexion.html" class="btn btn-primary header-cta-desktop">Connexion</a>`
+              ? `<button type="button" id="header-logout-btn" class="btn btn-secondary header-cta-desktop">Déconnexion</button>`
+              : `<a href="inscription.html" class="btn btn-primary header-cta-desktop">Créer un compte</a>`
           }
           <button
             type="button"
@@ -71,14 +81,8 @@ export function initLayout(activePage = '') {
             .join('')}
           ${
             loggedIn
-              ? `<a href="profil.html" ${
-                  activePage === 'profil' ? 'aria-current="page"' : ''
-                }>${escapeHtml(displayName)}</a>
-                <button type="button" id="mobile-logout-btn">Déconnexion</button>`
-              : `<a href="connexion.html" ${
-                  activePage === 'connexion' ? 'aria-current="page"' : ''
-                }>Connexion</a>
-                <a href="inscription.html" ${
+              ? `<button type="button" id="mobile-logout-btn">Déconnexion</button>`
+              : `<a href="inscription.html" ${
                   activePage === 'inscription' ? 'aria-current="page"' : ''
                 }>Créer un compte</a>`
           }
@@ -118,9 +122,6 @@ export function initLayout(activePage = '') {
         <div class="footer-links">
           <a href="index.html">Accueil</a>
           <a href="catalogue.html">Catalogue</a>
-          <a href="client.html">Client</a>
-          <a href="fournisseur.html">Fournisseur</a>
-          <a href="livreur.html">Livreur</a>
           <a href="connexion.html">Connexion</a>
           <a href="inscription.html">Inscription</a>
         </div>

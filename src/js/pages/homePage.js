@@ -55,8 +55,6 @@ async function loadFeaturedProducts() {
         onAction: () => {
           window.location.href = 'catalogue.html';
         },
-        secondaryHref: 'fournisseur-publier.html',
-        secondaryLabel: 'Publier un article',
       });
       return;
     }
