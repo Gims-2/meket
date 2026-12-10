@@ -20,7 +20,6 @@ if (isAuthenticated()) {
 const form = document.getElementById('register-form');
 const roleSelect = document.getElementById('reg-role');
 const supplierFields = document.getElementById('supplier-extra-fields');
-const driverFields = document.getElementById('driver-extra-fields');
 const feedbackEl = document.getElementById('register-feedback');
 const submitBtn = document.getElementById('register-submit');
 const googleRegisterBtn = document.getElementById('google-register-btn');
@@ -34,21 +33,15 @@ const inputs = {
   confirmation: document.getElementById('reg-password-confirm'),
   boutique: document.getElementById('reg-boutique'),
   description: document.getElementById('reg-description'),
-  zone: document.getElementById('reg-zone'),
 };
 
 function updateRoleSpecificFields() {
   const role = roleSelect ? roleSelect.value : ROLES.CLIENT;
   const isSupplier = role === ROLES.FOURNISSEUR;
-  const isDriver = role === ROLES.LIVREUR;
 
   if (supplierFields) {
     supplierFields.hidden = !isSupplier;
     supplierFields.style.display = isSupplier ? 'flex' : 'none';
-  }
-  if (driverFields) {
-    driverFields.hidden = !isDriver;
-    driverFields.style.display = isDriver ? 'flex' : 'none';
   }
 }
 
@@ -72,7 +65,6 @@ googleRegisterBtn?.addEventListener('click', async () => {
         adresse: inputs.adresse?.value.trim() || '',
         boutique: inputs.boutique?.value.trim() || '',
         description: inputs.description?.value.trim() || '',
-        zone: inputs.zone?.value.trim() || '',
       },
     });
     window.location.href = 'profil.html';
@@ -112,7 +104,6 @@ form?.addEventListener('submit', async (event) => {
     confirmation: inputs.confirmation?.value || '',
     boutique: inputs.boutique?.value.trim() || '',
     description: inputs.description?.value.trim() || '',
-    zone: inputs.zone?.value.trim() || '',
   };
 
   const errors = {
@@ -125,10 +116,6 @@ form?.addEventListener('submit', async (event) => {
     boutique:
       role === ROLES.FOURNISSEUR
         ? validateRequired(values.boutique, 'Nom de la boutique')
-        : '',
-    zone:
-      role === ROLES.LIVREUR
-        ? validateRequired(values.zone, 'Zone de livraison')
         : '',
   };
 
@@ -149,9 +136,6 @@ form?.addEventListener('submit', async (event) => {
   if (role === ROLES.FOURNISSEUR) {
     payload.boutique = values.boutique;
     payload.description = values.description;
-  }
-  if (role === ROLES.LIVREUR) {
-    payload.zone = values.zone;
   }
 
   if (submitBtn) {

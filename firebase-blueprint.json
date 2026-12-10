@@ -22,7 +22,7 @@
         },
         "role": {
           "type": "string",
-          "enum": ["client", "fournisseur", "livreur"],
+          "enum": ["client", "fournisseur"],
           "description": "Rôle applicatif choisi à l'inscription."
         },
         "telephone": {
@@ -44,11 +44,6 @@
           "type": "string",
           "maxLength": 1000,
           "description": "Description commerciale du fournisseur."
-        },
-        "zone": {
-          "type": "string",
-          "maxLength": 160,
-          "description": "Zone de livraison couverte par le livreur."
         },
         "photoUrl": {
           "type": "string",

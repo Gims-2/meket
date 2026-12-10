@@ -23,8 +23,6 @@ export function initLayout(activePage = '') {
       navLinks.push({ href: 'client.html', label: 'Mes commandes', key: 'client' });
     } else if (user.role === ROLES.FOURNISSEUR) {
       navLinks.push({ href: 'fournisseur.html', label: 'Ma boutique', key: 'fournisseur' });
-    } else if (user.role === ROLES.LIVREUR) {
-      navLinks.push({ href: 'livreur.html', label: 'Mes livraisons', key: 'livreur' });
     }
     navLinks.push({ href: 'profil.html', label: displayName, key: 'profil' });
   } else {

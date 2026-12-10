@@ -40,7 +40,6 @@ export default defineConfig(() => {
           fournisseur: path.resolve(__dirname, 'fournisseur.html'),
           fournisseurProfil: path.resolve(__dirname, 'fournisseur-profil.html'),
           fournisseurPublier: path.resolve(__dirname, 'fournisseur-publier.html'),
-          livreur: path.resolve(__dirname, 'livreur.html'),
         },
       },
     },

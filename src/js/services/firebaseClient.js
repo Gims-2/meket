@@ -76,7 +76,7 @@ if (typeof window !== 'undefined') {
   testConnection();
 }
 
-const ALLOWED_SELF_ROLES = new Set([ROLES.CLIENT, ROLES.FOURNISSEUR, ROLES.LIVREUR]);
+const ALLOWED_SELF_ROLES = new Set([ROLES.CLIENT, ROLES.FOURNISSEUR]);
 
 function sanitizeRole(role) {
   return ALLOWED_SELF_ROLES.has(role) ? role : ROLES.CLIENT;
@@ -107,7 +107,6 @@ function mapProfileToAppUser(data, fbUser) {
     adresse: data?.adresse || '',
     boutique: data?.boutique || '',
     description: data?.description || '',
-    zone: data?.zone || '',
     photoUrl: data?.photoUrl || fbUser?.photoURL || '',
     authProvider: 'google',
     date_inscription: toIsoDate(data?.createdAt),
@@ -153,7 +152,6 @@ export async function signInWithGoogleAccount(options = {}) {
       adresse: truncateString(extraProfile.adresse, 240),
       boutique: safeRole === ROLES.FOURNISSEUR ? truncateString(extraProfile.boutique, 140) : '',
       description: safeRole === ROLES.FOURNISSEUR ? truncateString(extraProfile.description, 1000) : '',
-      zone: safeRole === ROLES.LIVREUR ? truncateString(extraProfile.zone, 160) : '',
       photoUrl: truncateString(fbUser.photoURL || '', 500),
       authProvider: 'google',
       createdAt: serverTimestamp(),
@@ -232,9 +230,6 @@ export async function updateFirebaseUserProfile(uid, profileData = {}) {
   }
   if (profileData.description !== undefined) {
     patch.description = truncateString(profileData.description, 1000);
-  }
-  if (profileData.zone !== undefined) {
-    patch.zone = truncateString(profileData.zone, 160);
   }
 
   try {

@@ -15,14 +15,12 @@ export const APP_CONFIG = {
 export const ROLES = {
   CLIENT: 'client',
   FOURNISSEUR: 'fournisseur',
-  LIVREUR: 'livreur',
   ADMIN: 'administrateur',
 };
 
 export const ROLE_LABELS = {
   [ROLES.CLIENT]: 'Client',
   [ROLES.FOURNISSEUR]: 'Fournisseur',
-  [ROLES.LIVREUR]: 'Livreur',
   [ROLES.ADMIN]: 'Administrateur',
 };
 
@@ -70,12 +68,5 @@ export const API_ENDPOINTS = {
   },
   PAYMENTS: {
     METHODS: '/paiements/methodes', // À CONNECTER (Module 5)
-  },
-  DELIVERIES: {
-    LIST: '/livraisons', // À CONNECTER
-    DETAIL: (id) => `/livraisons/${encodeURIComponent(id)}`, // À CONNECTER
-    TAKE: (id) => `/livraisons/${encodeURIComponent(id)}/prendre`, // À CONNECTER
-    STATUS: (id) => `/livraisons/${encodeURIComponent(id)}/statut`, // À CONNECTER
-    CONFIRM: (id) => `/livraisons/${encodeURIComponent(id)}/confirmer`, // À CONNECTER
   },
 };

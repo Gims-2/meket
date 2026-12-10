@@ -26,8 +26,6 @@ const supplierGroup = document.getElementById('profile-supplier-fields');
 const clientSpaceLink = document.getElementById('profile-client-space');
 const supplierSpaceLink = document.getElementById('profile-supplier-space');
 const supplierPublishLink = document.getElementById('profile-supplier-publish');
-const driverSpaceLink = document.getElementById('profile-driver-space');
-const driverGroup = document.getElementById('profile-driver-fields');
 
 const fields = {
   nom: document.getElementById('prof-nom'),
@@ -35,7 +33,6 @@ const fields = {
   adresse: document.getElementById('prof-adresse'),
   boutique: document.getElementById('prof-boutique'),
   description: document.getElementById('prof-description'),
-  zone: document.getElementById('prof-zone'),
 };
 
 function populateUser(user) {
@@ -52,14 +49,11 @@ function populateUser(user) {
   if (fields.adresse) fields.adresse.value = user.adresse || '';
   if (fields.boutique) fields.boutique.value = user.boutique || '';
   if (fields.description) fields.description.value = user.description || '';
-  if (fields.zone) fields.zone.value = user.zone || '';
 
   if (clientSpaceLink) clientSpaceLink.hidden = role !== ROLES.CLIENT;
   if (supplierGroup) supplierGroup.hidden = role !== ROLES.FOURNISSEUR;
   if (supplierSpaceLink) supplierSpaceLink.hidden = role !== ROLES.FOURNISSEUR;
   if (supplierPublishLink) supplierPublishLink.hidden = role !== ROLES.FOURNISSEUR;
-  if (driverGroup) driverGroup.hidden = role !== ROLES.LIVREUR;
-  if (driverSpaceLink) driverSpaceLink.hidden = role !== ROLES.LIVREUR;
 }
 
 async function loadProfile() {
@@ -109,9 +103,6 @@ form?.addEventListener('submit', async (event) => {
   if (user.role === ROLES.FOURNISSEUR) {
     payload.boutique = fields.boutique?.value.trim() || '';
     payload.description = fields.description?.value.trim() || '';
-  }
-  if (user.role === ROLES.LIVREUR) {
-    payload.zone = fields.zone?.value.trim() || '';
   }
 
   if (submitBtn) {

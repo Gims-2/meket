@@ -53,7 +53,6 @@ service cloud.firestore {
           'adresse',
           'boutique',
           'description',
-          'zone',
           'photoUrl',
           'authProvider',
           'createdAt',
@@ -68,7 +67,7 @@ service cloud.firestore {
         && data.email is string
         && data.email.size() >= 3
         && data.email.size() <= 180
-        && data.role in ['client', 'fournisseur', 'livreur']
+        && data.role in ['client', 'fournisseur']
         && data.authProvider == 'google'
         && data.createdAt is timestamp
         && data.updatedAt is timestamp
@@ -76,7 +75,6 @@ service cloud.firestore {
         && isValidOptionalString(data, 'adresse', 240)
         && isValidOptionalString(data, 'boutique', 140)
         && isValidOptionalString(data, 'description', 1000)
-        && isValidOptionalString(data, 'zone', 160)
         && isValidOptionalString(data, 'photoUrl', 500);
     }
 
@@ -105,7 +103,6 @@ service cloud.firestore {
           'adresse',
           'boutique',
           'description',
-          'zone',
           'photoUrl',
           'updatedAt'
         ]);
