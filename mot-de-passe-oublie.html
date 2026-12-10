@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mot de passe oublié — MeKET Congo</title>
+    <meta name="description" content="Récupération d'accès à votre compte Marché Lubumbashi." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content" class="auth-section">
+      <div class="container">
+        <section class="surface-card auth-card" aria-labelledby="forgot-title">
+          <div class="auth-header">
+            <h1 id="forgot-title">Récupération du mot de passe</h1>
+            <p>Fonctionnalité activée uniquement si exposée par le backend du DEV 1.</p>
+          </div>
+
+          <div id="forgot-disabled-notice" class="notice-banner is-warning" hidden>
+            <span>
+              La récupération du mot de passe est désactivée car la route backend correspondante
+              (<code>POST /auth/forgot-password</code>) n’est pas encore confirmée par le DEV 1.
+            </span>
+          </div>
+
+          <div id="forgot-feedback" class="notice-banner" role="alert" hidden></div>
+
+          <form id="forgot-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="forgot-email" class="field-label">Adresse e-mail du compte</label>
+              <input
+                id="forgot-email"
+                name="email"
+                type="email"
+                class="input"
+                autocomplete="email"
+                required
+              />
+              <span id="forgot-email-error" class="field-error"></span>
+            </div>
+
+            <button type="submit" id="forgot-submit" class="btn btn-primary btn-full">
+              Envoyer le lien
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <a href="connexion.html">Retour à la connexion</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/forgotPasswordPage.js"></script>
+  </body>
+</html>

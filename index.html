@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeKET Congo</title>
+    <meta
+      name="description"
+      content="Plateforme numérique locale de commande et de mise en relation commerciale à Lubumbashi, RDC."
+    />
+    <meta property="og:title" content="MeKET Congo" />
+    <meta
+      property="og:description"
+      content="Plateforme numérique locale de commande et de mise en relation commerciale à Lubumbashi, RDC."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Lubumbashi, République démocratique du Congo</p>
+            <h1 class="hero-title">Commandez directement auprès des fournisseurs locaux</h1>
+            <p class="hero-lead">
+              Recherchez des articles disponibles près de chez vous, échangez avec les commerçants
+              et suivez vos commandes en toute transparence.
+            </p>
+
+            <form id="home-search-form" class="hero-search-form" role="search">
+              <label for="home-search-input" class="sr-only">Rechercher un produit</label>
+              <input
+                id="home-search-input"
+                type="search"
+                class="input"
+                placeholder="Rechercher un article (ex. téléphone, farine, tissu...)"
+              />
+              <button type="submit" class="btn btn-primary">Rechercher</button>
+            </form>
+
+            <div class="hero-actions">
+              <a href="catalogue.html" class="btn btn-secondary">Parcourir le catalogue</a>
+              <a href="inscription.html" class="btn btn-ghost">Ouvrir un compte</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="/src/assets/images/hero_lubumbashi_market_1796895019567.jpg"
+              alt="Comptoir commercial moderne à Lubumbashi présentant des articles électroniques, alimentaires et textiles"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="featured-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="featured-heading" class="section-title">Sélection variée du marché</h2>
+              <p class="section-subtitle">
+                Articles différents affichés aléatoirement et mis à jour automatiquement dès
+                publication par les fournisseurs.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" id="home-shuffle-btn" class="btn btn-secondary">
+                Mélanger l’affichage
+              </button>
+              <a href="catalogue.html" class="btn btn-primary">Voir tout le catalogue</a>
+            </div>
+          </div>
+
+          <div id="featured-products-container"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="how-heading" class="section-title">Fonctionnement de la plateforme</h2>
+              <p class="section-subtitle">
+                Une interface claire adaptée aux clients, fournisseurs et livreurs de Lubumbashi.
+              </p>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-item">
+              <a href="catalogue.html" class="pillar-card-link">
+                <p class="pillar-index">01</p>
+                <h3 class="pillar-title">Recherche &amp; filtres précis</h3>
+                <p class="pillar-desc">
+                  Consultez les prix, les stocks disponibles et les fiches détaillées avec galerie
+                  de photos avant de commander.
+                </p>
+                <span class="pillar-cta">Ouvrir le catalogue &rarr;</span>
+              </a>
+            </article>
+
+            <article class="pillar-item">
+              <a href="catalogue.html?en_stock=1" class="pillar-card-link">
+                <p class="pillar-index">02</p>
+                <h3 class="pillar-title">Relation directe</h3>
+                <p class="pillar-desc">
+                  Chaque fiche affiche les coordonnées du fournisseur pour préparer vos échanges et
+                  vos commandes.
+                </p>
+                <span class="pillar-cta">Voir les articles disponibles &rarr;</span>
+              </a>
+            </article>
+
+            <article class="pillar-item">
+              <a href="inscription.html" class="pillar-card-link">
+                <p class="pillar-index">03</p>
+                <h3 class="pillar-title">Accessible sur tout écran</h3>
+                <p class="pillar-desc">
+                  Conçue en HTML5, CSS3 et JavaScript pour fonctionner sur ordinateur, tablette et
+                  smartphone Android ou iOS.
+                </p>
+                <span class="pillar-cta">Créer un compte &rarr;</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/homePage.js"></script>
+  </body>
+</html>

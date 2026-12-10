@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription — MeKET Congo</title>
+    <meta
+      name="description"
+      content="Créez votre compte Client, Fournisseur ou Livreur sur Marché Lubumbashi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content" class="auth-section">
+      <div class="container">
+        <section class="surface-card auth-card is-wide" aria-labelledby="register-title">
+          <div class="auth-header">
+            <h1 id="register-title">Créer un compte</h1>
+            <p>Sélectionnez votre profil et complétez vos informations.</p>
+          </div>
+
+          <div id="register-feedback" class="notice-banner" role="alert" hidden></div>
+
+          <form id="register-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="reg-role" class="field-label">Type de compte</label>
+              <select id="reg-role" name="role" class="select">
+                <option value="client">Client</option>
+                <option value="fournisseur">Fournisseur</option>
+                <option value="livreur">Livreur</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="reg-nom" class="field-label">Nom complet</label>
+                <input id="reg-nom" name="nom" type="text" class="input" autocomplete="name" required />
+                <span id="reg-nom-error" class="field-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="reg-telephone" class="field-label">Téléphone</label>
+                <input
+                  id="reg-telephone"
+                  name="telephone"
+                  type="tel"
+                  class="input"
+                  placeholder="+243 99 000 0000"
+                  autocomplete="tel"
+                  required
+                />
+                <span id="reg-telephone-error" class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reg-email" class="field-label">Adresse e-mail</label>
+              <input
+                id="reg-email"
+                name="email"
+                type="email"
+                class="input"
+                autocomplete="email"
+                required
+              />
+              <span id="reg-email-error" class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-adresse" class="field-label">Adresse (commune / quartier)</label>
+              <input
+                id="reg-adresse"
+                name="adresse"
+                type="text"
+                class="input"
+                placeholder="Ex. Commune de Lubumbashi, Q/ Gambela"
+                autocomplete="street-address"
+                required
+              />
+              <span id="reg-adresse-error" class="field-error"></span>
+            </div>
+
+            <div id="supplier-extra-fields" class="form-stack" hidden>
+              <div class="field">
+                <label for="reg-boutique" class="field-label">Nom de la boutique</label>
+                <input id="reg-boutique" name="boutique" type="text" class="input" />
+                <span id="reg-boutique-error" class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="reg-description" class="field-label">Description commerciale</label>
+                <textarea
+                  id="reg-description"
+                  name="description"
+                  class="textarea"
+                  placeholder="Produits proposés, horaires d'ouverture..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div id="driver-extra-fields" class="form-stack" hidden>
+              <div class="field">
+                <label for="reg-zone" class="field-label">Zone de livraison</label>
+                <input
+                  id="reg-zone"
+                  name="zone"
+                  type="text"
+                  class="input"
+                  placeholder="Ex. Lubumbashi Centre, Kampemba, Annexe"
+                />
+                <span id="reg-zone-error" class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="reg-password" class="field-label">Mot de passe</label>
+                <input
+                  id="reg-password"
+                  name="mot_de_passe"
+                  type="password"
+                  class="input"
+                  autocomplete="new-password"
+                  required
+                />
+                <span id="reg-mot_de_passe-error" class="field-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="reg-password-confirm" class="field-label">Confirmation</label>
+                <input
+                  id="reg-password-confirm"
+                  name="confirmation"
+                  type="password"
+                  class="input"
+                  autocomplete="new-password"
+                  required
+                />
+                <span id="reg-confirmation-error" class="field-error"></span>
+              </div>
+            </div>
+
+            <button type="submit" id="register-submit" class="btn btn-primary btn-full">
+              Créer mon compte
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <span>Déjà inscrit ? <a href="connexion.html">Se connecter</a></span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/registerPage.js"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Publier un article — MeKET Congo</title>
+    <meta
+      name="description"
+      content="Publiez un nouvel article avec photos et stock directement dans le catalogue MeKET Congo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content" class="auth-section">
+      <div class="container">
+        <section class="surface-card auth-card is-wide" aria-labelledby="publish-title">
+          <div class="auth-header">
+            <h1 id="publish-title">Publier un article</h1>
+            <p>
+              Tout article soumis est publié automatiquement dans le catalogue public (sous
+              contrôle de l’administration).
+            </p>
+          </div>
+
+          <div id="publish-role-warning" class="notice-banner is-warning" hidden></div>
+          <div id="publish-feedback" class="notice-banner" role="alert" hidden></div>
+
+          <form id="publish-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="pub-nom" class="field-label">Nom de l’article</label>
+              <input
+                id="pub-nom"
+                name="nom"
+                type="text"
+                class="input"
+                placeholder="Ex. Casque audio Bluetooth"
+                required
+              />
+              <span id="pub-nom-error" class="field-error"></span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="pub-categorie" class="field-label">Catégorie</label>
+                <select id="pub-categorie" name="categorie_id" class="select" required>
+                  <option value="">Sélectionner une catégorie</option>
+                </select>
+                <span id="pub-categorie-error" class="field-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="pub-stock" class="field-label">Quantité en stock</label>
+                <input
+                  id="pub-stock"
+                  name="stock"
+                  type="number"
+                  min="0"
+                  step="1"
+                  class="input"
+                  value="1"
+                  required
+                />
+                <span id="pub-stock-error" class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="pub-prix" class="field-label">Prix unitaire</label>
+                <input
+                  id="pub-prix"
+                  name="prix"
+                  type="number"
+                  min="0"
+                  step="any"
+                  class="input"
+                  required
+                />
+                <span id="pub-prix-error" class="field-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="pub-devise" class="field-label">Devise</label>
+                <select id="pub-devise" name="devise" class="select">
+                  <option value="CDF">CDF (Franc congolais)</option>
+                  <option value="USD">USD (Dollar américain)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pub-description" class="field-label">Description</label>
+              <textarea
+                id="pub-description"
+                name="description"
+                class="textarea"
+                placeholder="Caractéristiques, état, garantie ou détails utiles pour les clients..."
+                required
+              ></textarea>
+              <span id="pub-description-error" class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="pub-photos" class="field-label">Photos du produit</label>
+              <input
+                id="pub-photos"
+                name="photos"
+                type="file"
+                class="input"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+              />
+              <span id="pub-photos-hint" class="field-hint">
+                Formats acceptés : JPG, PNG, WebP. Taille max configurable par photo.
+              </span>
+              <span id="pub-photos-error" class="field-error"></span>
+              <div id="pub-photos-preview" class="upload-preview-grid" hidden></div>
+            </div>
+
+            <button type="submit" id="publish-submit" class="btn btn-primary btn-full">
+              Publier dans le catalogue
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <a href="fournisseur.html">Retour à l’espace fournisseur</a>
+            <a href="catalogue.html">Voir le catalogue public</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/supplierPublishPage.js"></script>
+  </body>
+</html>

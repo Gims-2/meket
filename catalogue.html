@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalogue des produits — MeKET Congo</title>
+    <meta
+      name="description"
+      content="Recherchez et filtrez les produits disponibles auprès des fournisseurs de Lubumbashi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Catalogue des produits</h1>
+            <p class="section-subtitle">
+              Filtrez par nom, catégorie, fourchette de prix et disponibilité en stock.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="surface-card filters-panel" aria-label="Filtres de recherche">
+            <h2 class="filters-title">Filtres</h2>
+            <div id="filter-feedback" class="notice-banner" hidden></div>
+
+            <form id="catalog-filter-form" class="form-stack">
+              <div class="field">
+                <label for="filter-q" class="field-label">Mot-clé</label>
+                <input
+                  id="filter-q"
+                  type="search"
+                  class="input"
+                  placeholder="Nom du produit..."
+                />
+              </div>
+
+              <div class="field">
+                <label for="filter-category" class="field-label">Catégorie</label>
+                <select id="filter-category" class="select">
+                  <option value="">Toutes les catégories</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="filter-prix-min" class="field-label">Prix min</label>
+                  <input
+                    id="filter-prix-min"
+                    type="number"
+                    min="0"
+                    step="any"
+                    class="input"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="field">
+                  <label for="filter-prix-max" class="field-label">Prix max</label>
+                  <input
+                    id="filter-prix-max"
+                    type="number"
+                    min="0"
+                    step="any"
+                    class="input"
+                    placeholder="Max"
+                  />
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input id="filter-en-stock" type="checkbox" />
+                <span>En stock uniquement</span>
+              </label>
+
+              <div class="form-stack">
+                <button type="submit" class="btn btn-primary btn-full">Appliquer les filtres</button>
+                <button type="button" id="filter-reset-btn" class="btn btn-secondary btn-full">
+                  Réinitialiser
+                </button>
+              </div>
+            </form>
+          </aside>
+
+          <div>
+            <div class="catalog-toolbar">
+              <p id="catalog-count" class="catalog-count">Chargement...</p>
+
+              <div class="field">
+                <label for="filter-tri" class="sr-only">Trier les résultats</label>
+                <select id="filter-tri" class="select">
+                  <option value="aleatoire" selected>Ordre aléatoire (automatique)</option>
+                  <option value="recent">Plus récents</option>
+                  <option value="prix_asc">Prix croissant</option>
+                  <option value="prix_desc">Prix décroissant</option>
+                  <option value="nom_asc">Nom (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="catalog-results"></div>
+            <nav id="catalog-pagination" class="pagination-bar" aria-label="Pagination"></nav>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/catalogPage.js"></script>
+  </body>
+</html>

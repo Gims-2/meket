@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Espace Fournisseur — MeKET Congo</title>
+    <meta
+      name="description"
+      content="Gérez vos articles, vos stocks, vos prix, vos commandes reçues et vos statistiques commerciales."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Espace Fournisseur</h1>
+            <p class="section-subtitle">
+              Publiez vos articles, mettez à jour vos stocks et traitez les commandes clients.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="supplier-refresh-btn" class="btn btn-secondary">
+              Actualiser
+            </button>
+            <a href="fournisseur-publier.html" class="btn btn-primary">Publier un article</a>
+          </div>
+        </div>
+
+        <div id="supplier-session-banner" class="notice-banner is-warning" hidden style="margin-bottom: 1.5rem"></div>
+
+        <div class="dashboard-tabs" role="tablist" aria-label="Sections fournisseur">
+          <button
+            type="button"
+            id="tab-overview"
+            class="tab-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-overview"
+          >
+            Statistiques &amp; aperçu
+          </button>
+          <button
+            type="button"
+            id="tab-products"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-products"
+          >
+            Mes articles &amp; stocks
+          </button>
+          <button
+            type="button"
+            id="tab-orders"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-orders"
+          >
+            Commandes reçues
+          </button>
+        </div>
+
+        <!-- Vue 1 : Statistiques commerciales -->
+        <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+          <div class="kpi-grid">
+            <article class="surface-card kpi-card">
+              <p class="kpi-label">Articles publiés</p>
+              <p id="kpi-products" class="kpi-value">—</p>
+              <p class="kpi-note">GET /fournisseur/stats · À connecter</p>
+            </article>
+            <article class="surface-card kpi-card">
+              <p class="kpi-label">Stock total disponible</p>
+              <p id="kpi-stock" class="kpi-value">—</p>
+              <p class="kpi-note">Unités en stock</p>
+            </article>
+            <article class="surface-card kpi-card">
+              <p class="kpi-label">Commandes reçues</p>
+              <p id="kpi-orders" class="kpi-value">—</p>
+              <p class="kpi-note">Toutes commandes confondues</p>
+            </article>
+            <article class="surface-card kpi-card">
+              <p class="kpi-label">Chiffre d’affaires</p>
+              <p id="kpi-revenue" class="kpi-value">—</p>
+              <p class="kpi-note">Confirmé par l’API</p>
+            </article>
+          </div>
+
+          <div id="supplier-overview-state"></div>
+        </section>
+
+        <!-- Vue 2 : Gestion des articles et stocks -->
+        <section id="panel-products" role="tabpanel" aria-labelledby="tab-products" hidden>
+          <div id="supplier-products-container"></div>
+        </section>
+
+        <!-- Vue 3 : Traitement des commandes reçues -->
+        <section id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
+          <div id="supplier-orders-container"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Modale modification rapide prix / stock -->
+    <div id="edit-product-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="surface-card modal-dialog">
+        <div class="modal-header">
+          <h2 id="edit-modal-title">Modifier l’article</h2>
+          <button type="button" id="edit-modal-close" class="btn btn-ghost" aria-label="Fermer">
+            Fermer
+          </button>
+        </div>
+        <div id="edit-modal-feedback" class="notice-banner" hidden style="margin-bottom: 1rem"></div>
+        <form id="edit-product-form" class="form-stack" novalidate>
+          <input type="hidden" id="edit-product-id" />
+          <div class="field">
+            <label for="edit-product-nom" class="field-label">Nom de l’article</label>
+            <input id="edit-product-nom" type="text" class="input" required />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="edit-product-prix" class="field-label">Prix</label>
+              <input id="edit-product-prix" type="number" min="0" step="any" class="input" required />
+            </div>
+            <div class="field">
+              <label for="edit-product-stock" class="field-label">Stock</label>
+              <input id="edit-product-stock" type="number" min="0" step="1" class="input" required />
+            </div>
+          </div>
+          <div class="table-actions">
+            <button type="submit" id="edit-product-submit" class="btn btn-primary">Enregistrer</button>
+            <button type="button" id="edit-product-cancel" class="btn btn-secondary">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/supplierDashboardPage.js"></script>
+  </body>
+</html>

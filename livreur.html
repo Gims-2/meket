@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Espace Livreur — MeKET Congo</title>
+    <meta
+      name="description"
+      content="Consultez les livraisons attribuées, mettez à jour leur statut et confirmez la remise aux clients à Lubumbashi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Espace Livreur</h1>
+            <p class="section-subtitle">
+              Consultez vos tournées à Lubumbashi, mettez à jour les statuts et confirmez chaque
+              livraison.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="driver-refresh-btn" class="btn btn-secondary">
+              Actualiser
+            </button>
+          </div>
+        </div>
+
+        <div id="driver-session-banner" class="notice-banner is-warning" hidden style="margin-bottom: 1.5rem"></div>
+
+        <div class="catalog-toolbar" style="margin-bottom: 1.5rem">
+          <div class="dashboard-tabs" role="tablist" aria-label="Filtre des livraisons" style="margin-bottom: 0">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-status-filter="">
+              Toutes
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-filter="À prendre">
+              À prendre
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-filter="En livraison">
+              En livraison
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-filter="Retard de livraison">
+              Retard
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-filter="Livrée">
+              Livrées
+            </button>
+          </div>
+
+          <p id="driver-zone-label" class="field-hint">Zone : —</p>
+        </div>
+
+        <div class="cart-layout">
+          <div id="driver-deliveries-container"></div>
+
+          <aside class="surface-card cart-summary" aria-label="Détail et actions livreur">
+            <h2>Détails de la livraison</h2>
+            <div id="driver-detail-container">
+              <p class="field-hint">
+                Sélectionnez une livraison dans la liste pour afficher les coordonnées de retrait,
+                l’adresse client et mettre à jour son statut.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/driverDashboardPage.js"></script>
+  </body>
+</html>

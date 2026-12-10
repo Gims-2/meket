@@ -1,0 +1,6 @@
+{
+  "name": "Marché Lubumbashi",
+  "description": "Plateforme numérique locale de commande et de mise en relation commerciale à Lubumbashi, RDC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

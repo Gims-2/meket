@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion — MeKET Congo</title>
+    <meta name="description" content="Connectez-vous à votre compte Marché Lubumbashi." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header id="site-header"></header>
+
+    <main id="main-content" class="auth-section">
+      <div class="container">
+        <section class="surface-card auth-card" aria-labelledby="login-title">
+          <div class="auth-header">
+            <h1 id="login-title">Connexion</h1>
+            <p>Accédez à votre espace Client, Fournisseur, Livreur ou Administrateur.</p>
+          </div>
+
+          <div id="login-feedback" class="notice-banner" role="alert" hidden></div>
+
+          <form id="login-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="login-email" class="field-label">Adresse e-mail</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                class="input"
+                autocomplete="email"
+                required
+              />
+              <span id="login-email-error" class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="login-password" class="field-label">Mot de passe</label>
+              <div class="password-wrap">
+                <input
+                  id="login-password"
+                  name="mot_de_passe"
+                  type="password"
+                  class="input"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggle-login-password"
+                  class="password-toggle"
+                  aria-label="Afficher le mot de passe"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <span id="login-password-error" class="field-error"></span>
+            </div>
+
+            <button type="submit" id="login-submit" class="btn btn-primary btn-full">
+              Se connecter
+            </button>
+          </form>
+
+          <div class="auth-footer-links">
+            <span>Pas encore de compte ? <a href="inscription.html">Créer un compte</a></span>
+            <a id="forgot-password-link" href="mot-de-passe-oublie.html" hidden>
+              Mot de passe oublié ?
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/src/js/pages/loginPage.js"></script>
+  </body>
+</html>
